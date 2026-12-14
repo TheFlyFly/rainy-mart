@@ -420,12 +420,12 @@ nav .prompt-link{color:var(--a);white-space:nowrap}
 <table><thead><tr><th>模型与推理档位</th><th>制作耗时</th><th>Token 读数</th><th>预估费用（元）</th><th>费用依据</th><th>平均帧率</th><th>近白像素</th></tr></thead>
 <tbody>
 <tr><th>Gemini 4 Neon · High</th><td>8 分钟<i class="track" style="--v:19.512%"></i></td><td>103.6k<small>上下文占用，累计量未知</small></td><td><strong>¥10.53</strong><i class="track" style="--v:75.92%"></i></td><td>美元估价折算</td><td>162.1 FPS</td><td>5.16%</td></tr>
-<tr><th>GPT-6.2 Sol · High</th><td>16 分 29 秒<i class="track" style="--v:40.203%"></i></td><td>3,597.2k<small>含 3,498,496 缓存输入</small></td><td><strong>¥13.87</strong><i class="track" style="--v:100%"></i></td><td>Fast 档 API 等值估算</td><td>163.2 FPS</td><td>0.23%</td></tr>
+<tr><th>GPT-6.2 Sol · High</th><td>16 分 29 秒<i class="track" style="--v:40.203%"></i></td><td>3,597.2k<small>含 3,498.5k 缓存输入</small></td><td><strong>¥13.87</strong><i class="track" style="--v:100%"></i></td><td>Fast 档 API 等值估算</td><td>163.2 FPS</td><td>0.23%</td></tr>
 <tr><th>DeepSeek 4.1 Flash 1214 · High</th><td>41 分钟<i class="track" style="--v:100%"></i></td><td>551k</td><td><strong>¥3.39</strong><i class="track" style="--v:24.45%"></i></td><td>人民币估价</td><td>131.3 FPS</td><td>0.06%</td></tr>
 </tbody></table></div>
 <p class="note">制作耗时与费用由作者提供，GPT 费用按 API 单价估算。按<a href="https://www.chinamoney.org.cn/chinese/bkccpr/index.html?tab=2" target="_blank" rel="noopener">中国外汇交易中心当日中间价</a>，1 美元折合 6.7057 元。Gemini 原估价 1.57 美元，折合 10.53 元。Gemini 截图显示上下文占用 103.6k / 512.0k，其中缓存复用 101.3k，本步新增输入 2.3k。它与 GPT、DeepSeek 的累计用量口径不同，不能直接比较。</p>
 <details open><summary>GPT 的 3,597,228 tokens 和 ¥13.87 怎么算？</summary>
-<div class="copy"><p>本次制作的 Codex 用量统计包含 3,536,399 个输入和 60,829 个输出。输入中约 98.93% 命中缓存。按会话设置的 priority（Fast）速度和 <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API 公开单价</a>，下面列出每百万 tokens 折合人民币的价格和各项费用。</p>
+<div class="copy"><p>43 次调用累计 3,597.2k，其中缓存输入 3,498.5k。扣除缓存后，普通输入与输出合计 98.7k。最后一次输入为 105.3k。完整统计包含 3,536,399 个输入和 60,829 个输出。输入中约 98.93% 命中缓存。按会话设置的 priority（Fast）速度和 <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API 公开单价</a>，下面列出每百万 tokens 折合人民币的价格和各项费用。</p>
 <div class="breakdown"><div><strong>普通输入　¥1.02</strong>37,903 tokens × 26.8228 元 / 百万</div><div><strong>缓存输入　¥4.69</strong>3,498,496 tokens × 1.34114 元 / 百万</div><div><strong>输出　¥8.16</strong>60,829 tokens × 134.114 元 / 百万</div></div>
 <p>记录中缓存写入为 0，输出已包含推理用量。单次最大输入 105,298，低于<a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener">长上下文加价门槛</a>。以上仅估算模型 token 的 API 等值费用，订阅实际扣款未知。</p>
 

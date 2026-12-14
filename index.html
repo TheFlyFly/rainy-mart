@@ -31,6 +31,12 @@ nav .prompt-link{color:var(--a);white-space:nowrap}
 #prompt textarea{margin-top:16px;display:block;width:100%;height:min(58vh,550px);font:16px/1.85 "Microsoft YaHei",sans-serif;color:#d5e0ea;background:#0c1219;border:1px solid #33414e;border-radius:8px;padding:16px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
 #msg{display:block;color:var(--a);font-size:14px}
 @media(max-width:600px){nav a[href="#method"]{display:none}#prompt .pbuttons{width:100%}#prompt .pbuttons>*{padding:0 9px;flex:auto;text-align:center}#prompt p{font-size:13px}}
+</style><style>
+.quick-prompt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#102522;border:1px solid #254d44;border-radius:10px;margin:0 0 20px}
+.quick-prompt a{font-size:15px;color:#d1eee7}.quick-prompt a small{color:#a3bcb8;margin-left:10px}
+#copy-top{background:var(--a);color:#092019;font-size:15px;font-weight:700;gap:8px;border-radius:7px;padding:10px 18px;white-space:nowrap}
+#copy-top:hover{background:#9af7dc}
+@media(max-width:650px){.quick-prompt a small{display:none}.quick-prompt{padding:9px 10px}.quick-prompt a,#copy-top{font-size:14px}#copy-top{padding:10px 11px;gap:5px}}
 </style></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -48,6 +54,7 @@ nav .prompt-link{color:var(--a);white-space:nowrap}
 <div class="hero"><div><h1>凌晨两点的便利店</h1><p id="desc">评委 6.3Astra · 1920 × 1080 · 固定镜头 · 高画质</p></div>
 <div class="tools"><div class="seg" role="group" aria-label="切换对比区域"><button aria-pressed="true">全景</button><button aria-pressed="false">店面细节</button><button aria-pressed="false">路面积水</button></div>
 <button class="play"><svg><use href="#start"/></svg>同步播放 8 秒</button></div></div>
+<div class="quick-prompt"><a href="#prompt" onclick="document.getElementById('read-prompt').open=true">查看提示词全文<small>12 个章节 · 支持 TXT 下载</small></a><button id="copy-top" type="button" aria-live="polite"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>一键复制提示词</button></div>
 <div class="timeline" hidden><span>三路同步 · 720p</span><input type="range" min="0" max="8" step="0.03333333333" value="0" aria-label="同步视频进度"><output>0.0 / 8.0 s</output><button id="still">返回截图</button></div>
 <div class="grid" id="cards"><article>
     <div class="model"><h2><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><meta name="description" content="看三款 AI 制作的雨夜便利店，放大对比店招、橱窗、积水倒影，也可以亲自操作 3D 场景。"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>Gemini 4 Neon</h2><span>High</span></div>
@@ -388,8 +395,10 @@ nav .prompt-link{color:var(--a);white-space:nowrap}
 <script>
 (()=>{
  const area=document.querySelector('#prompt textarea'),btn=document.getElementById('copy-all'),msg=document.getElementById('msg');
+ const topBtn=document.getElementById('copy-top'),initial=topBtn.innerHTML;
  let timer;
- btn.onclick=async()=>{
+ topBtn.onclick=btn.onclick=async(e)=>{
+ const trigger=e.currentTarget;
  clearTimeout(timer);
  let ok=false;
  try{await navigator.clipboard.writeText(area.value);ok=true}
@@ -397,11 +406,11 @@ nav .prompt-link{color:var(--a);white-space:nowrap}
  const panel=document.getElementById('read-prompt'),wasOpen=panel.open;
  panel.open=true;area.focus();area.select();area.setSelectionRange(0,area.value.length);
  try{ok=document.execCommand('copy')}catch(e){}
- if(ok){panel.open=wasOpen;btn.focus({preventScroll:true})}
+ if(ok){panel.open=wasOpen;trigger.focus({preventScroll:true})}else{area.scrollIntoView({block:'center'})}
  }
  btn.textContent=ok?'已复制全文 ✓':'重新复制';
  msg.textContent=ok?'':'浏览器限制了自动复制，已选中全文。请长按复制或下载 TXT。';
- timer=setTimeout(()=>btn.textContent='复制完整提示词',3000)
+ topBtn.textContent=ok?'已复制全文 ✓':'请手动复制';timer=setTimeout(()=>{btn.textContent='复制完整提示词';topBtn.innerHTML=initial},3000)
  };
 })();
 </script>

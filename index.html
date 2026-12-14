@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="看三款 AI 制作的雨夜便利店，放大对比店招、橱窗、积水倒影，也可以亲自操作 3D 场景。"><title>凌晨两点的便利店 · 三款模型 Three.js 实渲横评</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#12181f;--line:#28303a;--sub:#9ba9b9;--white:#f3f6f9;--a:#61e4c4;--mono:Consolas,monospace;--pad:clamp(14px,1.36vw,26px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}button,a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;background:none;padding:0;font:inherit;transition:color .18s,background .18s}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}h1,h2,h3,p{margin:0}button:disabled{cursor:wait;opacity:.7}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}button,nav,.bar,.brand,.actions,.actions span,.model,.model h2,.tools,.seg,.hero,.timeline,.decision,.sectionhead,.modalbar,.switch,footer{display:flex;align-items:center}
+.wrap{width:min(93%,1800px);margin:auto}header{border-bottom:1px solid #232a32}.bar,.hero,.model,.actions,.sectionhead,footer{justify-content:space-between}.bar{height:68px}.brand{font-size:17px;letter-spacing:.4px;font-weight:700;gap:11px}.brand svg{width:34px;height:34px;color:var(--a)}.brand small{padding-left:16px;border-left:1px solid #36404a;color:var(--sub);font-size:13px;margin-left:5px;font-weight:400;letter-spacing:.3px}nav{gap:30px;color:#b6c0cc;font-size:14px}a:hover,.open:hover,button:hover{color:var(--a)}nav a:first-child{color:var(--a)}
+.hero{padding:37px 0 26px;gap:18px;align-items:flex-end}h1{font-size:clamp(33px,2.8vw,52px);letter-spacing:.035em;line-height:1.3;font-weight:700}.hero p{color:var(--sub);font-size:14px;margin-top:10px}.tools{gap:12px;flex-wrap:wrap}.seg{border:1px solid var(--line);padding:4px;border-radius:9px;background:#11171e;gap:2px}.seg button,.play{font-size:14px;line-height:1;gap:7px;justify-content:center;white-space:nowrap}.seg button{padding:0 16px;color:#a7b3c4;height:34px;border-radius:5px}.seg button:hover{color:white}.seg button[aria-pressed=true]{color:#fff;background:#2b3541;box-shadow:0 1px 3px #0004}.play{height:44px;padding:0 20px;background:var(--a);border-radius:8px;color:#081c19;font-weight:650}.play:hover{color:#081c19;background:#8cf5da}.play svg{width:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,28px)}
+article{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}.model{padding:0 var(--pad);height:61px;gap:5px}.model h2{font-size:clamp(16px,1.23vw,23px);font-weight:650;line-height:1.25;letter-spacing:-.01em;gap:10px}.model h2 svg{stroke:none;width:1.43em;height:1.43em;fill:revert}.model h2 svg[fill]{fill:currentColor}.model span{font:12px var(--mono);border:1px solid #36404b;border-radius:5px;color:#b8c5d2;padding:3px 7px}.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#050607;cursor:zoom-in;display:block}.frame img,.frame video{display:block;width:100%;height:100%;position:absolute;inset:0;transform-origin:0 0}.frame video{visibility:hidden}.motion video{visibility:visible}.motion .frame img{visibility:hidden}.frame i{position:absolute;bottom:11px;right:11px;border-radius:6px;background:#05090dbc;padding:7px;display:flex;color:white;box-shadow:0 0 0 1px #fff2;transition:background .2s}.frame:hover i{background:#0b1016;color:var(--a)}
+.info{padding:0 var(--pad);flex:1;display:flex;flex-direction:column}.stats{display:grid;grid-template-columns:1.15fr 1.12fr auto;gap:6px;padding:18px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}.stats div:last-child{text-align:right}.stats b{display:block;color:#edf2f6;font-weight:600;font-size:clamp(16px,1.32vw,25px);line-height:1.45;margin-top:4px;white-space:nowrap}.stats div:last-child b{color:var(--a)}.review{padding:17px 0 20px;flex:1}.review h3{font-size:clamp(16px,1.17vw,21px);font-weight:600;margin-bottom:6px}.review p,.decision p{font-size:clamp(14px,1vw,18px);color:#b7c2ce;line-height:1.8}.actions{border-top:1px solid var(--line);padding:13px 0;font-size:13px}.actions span,.open{gap:7px}.actions span{color:var(--sub);font:14px var(--mono)}.actions span svg{color:var(--a)}.open svg{width:15px;height:15px}.open{color:#d7dee8;font-weight:500}
+.decision{gap:26px;margin:24px 0 0;padding:21px 25px;border:1px solid #2b4143;border-radius:11px;background:linear-gradient(100deg,#112826,#11191e 65%)}.decision b{white-space:nowrap;color:var(--a);font-size:17px;display:flex;align-items:center;gap:9px}.decision p{color:#cedbdc}.decision strong{color:#fff}.decision svg{width:21px;height:21px}
+.sectionhead{margin-bottom:18px;gap:10px;flex-wrap:wrap}section.lower{margin-top:48px}.sectionhead h2{font-size:24px}.sectionhead span,footer,.note{font-size:13px;color:var(--sub)}.sheet{overflow:auto;border-radius:11px;border:1px solid var(--line);background:#10161d}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;min-width:900px}td,th{padding:15px clamp(12px,1.6vw,28px);white-space:nowrap}thead{background:#171e26;font-size:13px;color:var(--sub)}th{font-weight:500}tbody tr{border-top:1px solid var(--line)}tbody th{font-weight:600}td strong{font-weight:600}td small{display:block;color:var(--sub);margin-top:2px}td .track{width:100%;height:4px;background:#27313c;border-radius:2px;display:block;margin-top:7px}td .track:before{content:"";display:block;width:var(--v);background:#6bb5ec;height:100%;border-radius:2px}td:nth-child(4) .track:before{background:var(--a)}td:nth-child(2),td:nth-child(4){width:16%}.note{margin:12px 0;line-height:1.85}.note a,.copy a{color:var(--a);border-bottom:1px dotted #61e4c477}
+details{margin:19px 0;border:1px solid var(--line);border-radius:11px;background:#10161d}summary{cursor:pointer;padding:17px 22px;font-size:16px;font-weight:600}summary::marker{color:var(--a)}.copy{color:#b7c2cd;line-height:1.9;font-size:14px;padding:0 22px 20px}.copy strong,.how b{color:#eff3f8}.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0}.breakdown div{padding:14px 16px;background:#19212b;border-radius:6px}.breakdown strong{display:block;font-size:16px}.how{border-top:1px solid var(--line);padding-top:20px}.how p{color:#a9b5c3;line-height:1.9;font-size:14px}.how b{display:block;margin-bottom:6px;font-size:15px}footer{padding:22px 0 33px;margin-top:39px;border-top:1px solid var(--line)}
+.timeline{gap:15px;margin-bottom:20px;font-size:13px;color:var(--sub)}.timeline input{flex:1;accent-color:var(--a);min-width:70px}.timeline button{color:var(--a);gap:6px}.timeline output{font:14px var(--mono)}[hidden]{display:none!important}
+dialog{background:#090d12;color:#fff;border:0;margin:auto;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}dialog::backdrop{background:#000}body:has(dialog[open]){overflow:hidden}.modalbar{padding:10px 20px;height:60px;justify-content:space-between;gap:15px}.modalbar b{font-size:16px}.modalbar button{padding:7px 10px;border-radius:6px;background:#1d2530;font-size:14px;gap:6px;justify-content:center}.switch{gap:7px}.stage{height:calc(100% - 60px);width:100%;background:#05080b;display:grid;place-items:center;position:relative;overflow:hidden}.stage img,.stage video,.stage iframe{width:100%;height:100%;object-fit:contain;border:0;position:absolute}.stage img{cursor:zoom-in;touch-action:none}.stage.zoom img{cursor:grab}.stage.zoom img:active{cursor:grabbing}.stage p{color:var(--sub)}.modalbar small{color:var(--sub);margin-left:12px}.modalbar .close{background:#303944}
+@media(min-width:1650px){.hero{padding:52px 0 35px}.model{height:74px}.review{padding:24px 0}.stats{padding:22px 0}.actions{padding:17px 0}.actions,.actions span,.hero p,.stats,.how p,.copy{font-size:16px}}
+@media(max-width:1170px){.wrap{width:95%}.model{height:56px}.model h2{font-size:15px;gap:6px}.model span{padding:2px 5px;font-size:11px}.stats{font-size:12px}.stats b{font-size:15px}.review p{font-size:13px}.hero p{font-size:13px}.seg button{padding:0 12px}.play{padding:0 14px}.decision{gap:16px;padding:17px}.hero{flex-wrap:wrap}.actions span{font-size:13px}.stats{grid-template-columns:1.2fr 1fr auto}}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.wrap{width:min(92%,720px)}.model h2,.stats b{font-size:19px}.model span,.stats{font-size:13px}.review p{font-size:15px}.hero{padding:26px 0 18px}.brand small{display:none}nav{gap:16px;font-size:13px}.decision{align-items:start;flex-direction:column;gap:8px}.sectionhead h2{font-size:21px}.modalbar small{display:none}.tools{justify-content:space-between;width:100%}.how{gap:20px}.breakdown{grid-template-columns:1fr;gap:7px}.stats{grid-template-columns:1fr 1fr auto}section.lower{margin-top:32px}.timeline span{display:none}.review{padding:14px 0}.bar{height:57px}.grid{gap:20px}}
+@media(max-width:600px){.brand{gap:6px;font-size:15px}.brand svg{width:28px}nav{gap:14px;font-size:12px}nav a:first-child{display:none}h1{font-size:29px}.tools{gap:8px}.seg{flex:1}.seg button{flex:1;font-size:12px;padding:0 6px;height:30px}.play{font-size:12px;gap:4px;padding:0 11px;height:40px}.play svg{width:14px}.modalbar{height:90px;padding:8px 12px;flex-direction:column;gap:5px}.stage{height:calc(100% - 90px)}.modalbar b{font-size:14px}.model h2{font-size:16px}.stats b{font-size:16px}.stats{padding:15px 0}.review p{font-size:14px}.copy{padding:0 13px 15px}summary{padding:13px}.sectionhead{gap:3px}.timeline{gap:6px;font-size:12px}.timeline output{font-size:12px}.how p{font-size:14px}footer{font-size:12px}.grid{gap:18px}.hero p{font-size:12px}.decision b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M1 13h5l4-10 4 18 4-11 2 3h3"/></symbol>
+<symbol id="pop" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 4v16m10-16v16" stroke-width="4"/></symbol>
+</defs></svg>
+<header><div class="bar wrap"><a class="brand" href="#top">
+<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 16v14h26V16M4 12l3-7h22l3 7z" stroke-width="2.3"/><path d="M4 12v1a3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0v-1M10 30V20h7v10"/><path stroke="#ffbc6a" stroke-width="2.5" d="M22 21h5m-5 4h5"/></svg>
+雨宿り MART <small>Three.js 实渲横评</small></a><nav><a href="#compare">画面对比</a><a href="#cost">耗时与费用</a><a href="#method">测试方法</a></nav></div></header>
+<main class="wrap">
+<section id="compare">
+<div class="hero"><div><h1>凌晨两点的便利店</h1><p id="desc">评委 6.3Astra · 1920 × 1080 · 固定镜头 · 高画质</p></div>
+<div class="tools"><div class="seg" role="group" aria-label="切换对比区域"><button aria-pressed="true">全景</button><button aria-pressed="false">店面细节</button><button aria-pressed="false">路面积水</button></div>
+<button class="play"><svg><use href="#start"/></svg>同步播放 8 秒</button></div></div>
+<div class="timeline" hidden><span>三路同步 · 720p</span><input type="range" min="0" max="8" step="0.03333333333" value="0" aria-label="同步视频进度"><output>0.0 / 8.0 s</output><button id="still">返回截图</button></div>
+<div class="grid" id="cards"><article>
+    <div class="model"><h2><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><meta name="description" content="看三款 AI 制作的雨夜便利店，放大对比店招、橱窗、积水倒影，也可以亲自操作 3D 场景。"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>Gemini 4 Neon</h2><span>High</span></div>
+    <button class="frame" aria-label="放大查看 Gemini 4 Neon 实渲截图"><img alt="Gemini 4 Neon 雨夜便利店实渲" src="view0.webp"><video muted playsinline preload="none"></video><i><svg><use href="#expand"/></svg></i></button>
+    <div class="info">
+    <div class="stats"><div>制作耗时<b>8 分钟</b></div><div>总 tokens<b>910.9k</b></div><div>预估费用<b>¥10.53</b></div></div>
+    <div class="review"><h3></h3><p></p></div>
+    <div class="actions"><span><svg><use href="#pulse"/></svg>162.1 FPS</span><button class="open">体验原作 <svg><use href="#pop"/></svg></button></div>
+    </div></article><article>
+    <div class="model"><h2><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><meta name="description" content="看三款 AI 制作的雨夜便利店，放大对比店招、橱窗、积水倒影，也可以亲自操作 3D 场景。"><title>OpenAI</title><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg>GPT-6.2 Sol</h2><span>High</span></div>
+    <button class="frame" aria-label="放大查看 GPT-6.2 Sol 实渲截图"><img alt="GPT-6.2 Sol 雨夜便利店实渲" src="view1.webp"><video muted playsinline preload="none"></video><i><svg><use href="#expand"/></svg></i></button>
+    <div class="info">
+    <div class="stats"><div>制作耗时<b>16 分 29 秒</b></div><div>总 tokens<b>3,597,228</b></div><div>预估费用<b>¥13.87</b></div></div>
+    <div class="review"><h3></h3><p></p></div>
+    <div class="actions"><span><svg><use href="#pulse"/></svg>163.2 FPS</span><button class="open">体验原作 <svg><use href="#pop"/></svg></button></div>
+    </div></article><article>
+    <div class="model"><h2><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><meta name="description" content="看三款 AI 制作的雨夜便利店，放大对比店招、橱窗、积水倒影，也可以亲自操作 3D 场景。"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>DeepSeek 4.1 Flash 1214</h2><span>High</span></div>
+    <button class="frame" aria-label="放大查看 DeepSeek 4.1 Flash 1214 实渲截图"><img alt="DeepSeek 4.1 Flash 1214 雨夜便利店实渲" src="view2.webp"><video muted playsinline preload="none"></video><i><svg><use href="#expand"/></svg></i></button>
+    <div class="info">
+    <div class="stats"><div>制作耗时<b>41 分钟</b></div><div>总 tokens<b>551k</b></div><div>预估费用<b>¥3.39</b></div></div>
+    <div class="review"><h3></h3><p></p></div>
+    <div class="actions"><span><svg><use href="#pulse"/></svg>131.3 FPS</span><button class="open">体验原作 <svg><use href="#pop"/></svg></button></div>
+    </div></article></div>
+<div class="decision"><b><svg viewBox="0 0 24 24"><path d="m3 6 5 5 4-8 4 8 5-5-2 11H5ZM6 21h12"/></svg>综合首选</b><p><strong>GPT-6.2 Sol</strong> 把店内暖光、远处住宅和雨后的路面放在了同一幅画里。斑马线从前景通向店面，视线自然落在招牌上。若更在意橱窗近景和费用，我会选 <strong>DeepSeek</strong>。只有十分钟做初稿时，<strong>Gemini</strong> 最合适。</p></div>
+</section>
+<section class="lower" id="cost">
+<div class="sectionhead"><h2>耗时与费用</h2><span>人民币估算 · 2026 年 12 月 14 日</span></div>
+<div class="sheet" tabindex="0" aria-label="制作数据与本机实测，窄屏可横向滚动">
+<table><thead><tr><th>模型与推理档位</th><th>制作耗时</th><th>总 tokens</th><th>预估费用（元）</th><th>费用依据</th><th>平均帧率</th><th>近白像素</th></tr></thead>
+<tbody>
+<tr><th>Gemini 4 Neon · High</th><td>8 分钟<i class="track" style="--v:19.512%"></i></td><td>910.9k</td><td><strong>¥10.53</strong><i class="track" style="--v:75.92%"></i></td><td>美元估价折算</td><td>162.1 FPS</td><td>5.16%</td></tr>
+<tr><th>GPT-6.2 Sol · High</th><td>16 分 29 秒<i class="track" style="--v:40.203%"></i></td><td>3,597,228<small>含 3,498,496 缓存输入</small></td><td><strong>¥13.87</strong><i class="track" style="--v:100%"></i></td><td>Fast 档 API 等值估算</td><td>163.2 FPS</td><td>0.23%</td></tr>
+<tr><th>DeepSeek 4.1 Flash 1214 · High</th><td>41 分钟<i class="track" style="--v:100%"></i></td><td>551k</td><td><strong>¥3.39</strong><i class="track" style="--v:24.45%"></i></td><td>人民币估价</td><td>131.3 FPS</td><td>0.06%</td></tr>
+</tbody></table></div>
+<p class="note">制作耗时与费用由作者提供，GPT 费用按 API 单价估算。按<a href="https://www.chinamoney.org.cn/chinese/bkccpr/index.html?tab=2" target="_blank" rel="noopener">中国外汇交易中心当日中间价</a>，1 美元折合 6.7057 元。Gemini 原估价 1.57 美元，折合 10.53 元。三家的缓存统计方式可能不同，不能单凭总 tokens 判断成本。</p>
+<details open><summary>GPT 的 3,597,228 tokens 和 ¥13.87 怎么算？</summary>
+<div class="copy"><p>本次制作的 Codex 用量统计包含 3,536,399 个输入和 60,829 个输出。输入中约 98.93% 命中缓存。按会话设置的 priority（Fast）速度和 <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API 公开单价</a>，下面列出每百万 tokens 折合人民币的价格和各项费用。</p>
+<div class="breakdown"><div><strong>普通输入　¥1.02</strong>37,903 tokens × 26.8228 元 / 百万</div><div><strong>缓存输入　¥4.69</strong>3,498,496 tokens × 1.34114 元 / 百万</div><div><strong>输出　¥8.16</strong>60,829 tokens × 134.114 元 / 百万</div></div>
+<p>记录中缓存写入为 0，输出已包含推理用量。单次最大输入 105,298，低于<a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener">长上下文加价门槛</a>。以上仅估算模型 token 的 API 等值费用，订阅实际扣款未知。</p>
+
+</div></details>
+</section>
+<section class="lower" id="method"><div class="sectionhead"><h2>测试方法</h2><span>Microsoft Edge 159 · WebGL 2 · DPR 1</span></div>
+<div class="grid how"><div><b>实渲截图</b><p>逐个打开本地 HTML，使用各自声明的 Three.js 版本。选高画质和固定镜头，关闭动态降分辨率，保留各自的构图和天气。每步推进 1/30 秒，在第 90 帧隐藏界面并截取无损 PNG。局部图均为同一张图放大 2.4 倍。</p></div>
+<div><b>动态与流畅度</b><p>同步片段为 1280 × 720 画布逐帧导出，30 帧/秒，无声。画布导出不含页面叠层，Gemini 的边角暗化只在截图和原作中保留。另在无头 Edge 中以 1080p 实时运行，预热 3.5 秒后采样 8 秒，正反顺序各一轮，取两轮平均。FPS 反映本机动画帧回调频率，接近刷新率上限时差异有限。</p></div>
+<div><b>亮度与评价</b><p>近白占比统计整张截图中红、绿、蓝三通道都达到 240 的像素，反映画面里大面积亮白的程度。本次评价主要考察构图、雨水质感和细节可读性。点击“体验原作”可运行原场景，按 H 调出设置。</p></div></div>
+</section>
+<footer><span>雨宿り MART　 /　 2026.12.14</span><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog aria-label="作品查看器"><div class="modalbar"><div><b id="name"></b><small id="instruction"></small></div><div class="switch"><button id="prev">← 上一个</button><button id="next">下一个 →</button><button class="close">关闭 ✕</button></div></div><div class="stage"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const names=['Gemini 4 Neon','GPT-6.2 Sol','DeepSeek 4.1 Flash 1214'];
+const reviews=[
+[['雨势最强，灯箱偏亮','斜雨和大块倒影让人一眼看出雨势。店招、顶灯和右侧售货机亮成一片，玻璃内外的层次被冲淡了。'],
+['街景完整，雨水最自然','冷蓝住宅衬出暖色店面，路灯倒影被水纹打散。镜头退得较远，人物和商品在小图里不太显眼。'],
+['橱窗细节最丰富','门贴、货架、自行车和撑伞行人挤在同一段屋檐下，很有生活气息。两侧压得偏暗，远处街区略显单薄。']],
+[['灯箱白得盖住了店名','货架上的彩色商品仍能辨认，但同样亮的招牌和顶灯几乎连在一起。把灯箱亮度和泛光调低，字形会更清楚。'],
+['店名清楚，玻璃有纵深','门框、售货机和后排货架层次分明，顶灯下仍能看见价签。灯光最集中的位置有些发白。'],
+['入口细节最丰富','门贴、分类回收箱和成排包装有不同尺寸与配色。右侧的自行车把前后景隔开，景深也让边缘细节变软。']],
+[['水面很亮，像一整面镜子','窗框、售货机和井盖都能在水面找到位置。大面积白色反光盖过了沥青纹理，路面的干湿变化不明显。'],
+['斑马线穿过了积水','水洼把灯光切成有疏有密的亮点，白线在水下仍有磨损纹理。最前方的绿色店招倒影略显跳脱。'],
+['暖色倒影随水纹拉长','玻璃竖框和灯带在水里弯曲，亮暗节奏很好。反射大多连成一片，少了粗糙沥青与浅水交错的感觉。']],
+[['先看雨线，再看右侧行人','粗长的雨线划过镜头，撑伞的人从右侧走向售货机。人物经过强光区时，轮廓容易融进白色灯光。'],
+['从路灯下走进店门','留意右侧从车旁走来的行人，再看斑马线上的反光。人物、开门和雨水同时在动，构图依然很稳。'],
+['行人与车尾灯形成呼应','行人从左侧售货机走向入口，车尾灯在路面留下两点红光。长条倒影的晃动比远处雨丝更明显。']]
+];
+const centers=[[],[[.46,.44],[.45,.47],[.46,.46]],[[.51,.7916],[.47,.7916],[.5,.7916]]];
+const frames=all('.frame'),videos=all('video'),segments=all('.seg button'),bar=$('.timeline'),slider=$('input'),play=$('.play'),stage=$('.stage'),dlg=$('dialog');
+let mode=0,movie=false,playing=false,index=0,kind='img',sequence=0;
+function review(n){all('.review').forEach((r,i)=>{r.firstElementChild.textContent=reviews[n][i][0];r.lastElementChild.textContent=reviews[n][i][1]})}
+function view(n){
+ stop();movie=false;mode=n;bar.hidden=true;$('#cards').classList.remove('motion');
+ segments.forEach((el,i)=>el.setAttribute('aria-pressed',i===n));
+ frames.forEach((f,i)=>{const [x,y]=n?centers[n][i]:[0,0];f.querySelector('img').style.transform=n?'translate('+(50-240*x)+'%,'+(50-240*y)+'%) scale(2.4)':'none'});
+ review(n);$('#desc').textContent=n?'同一张 1080p 截图 · 局部放大 2.4 倍 · 点击查看原图':'评委 6.3Astra · 1920 × 1080 · 固定镜头 · 高画质';label();
+}
+function label(){play.innerHTML='<svg><use href="#'+(playing?'pause':'start')+'"/></svg>'+(playing?'暂停播放':movie?'继续播放':'同步播放 8 秒')}
+function stop(){playing=false;videos.forEach(v=>v.pause());label()}
+function position(t){slider.value=t;$('output').textContent=t.toFixed(1)+' / 8.0 s'}
+function sync(){if(!playing)return;let t=videos[0].currentTime;position(t);for(const v of videos.slice(1))if(Math.abs(v.currentTime-t)>.09&&!v.seeking)v.currentTime=t;requestAnimationFrame(sync)}
+function seek(t){videos.forEach(v=>{v.currentTime=t});position(t)}
+async function toggle(){
+ if(playing)return stop();
+ play.disabled=true;
+ try{
+ if(!movie){
+ view(0);movie=true;
+ await Promise.all(videos.map((v,i)=>new Promise((ok,no)=>{
+ if(v.readyState>=2)return ok();
+ v.onloadeddata=ok;v.onerror=no;v.src='clip'+i+'.mp4';v.load()
+ })));
+ seek(0);$('#cards').classList.add('motion');bar.hidden=false;segments.forEach(el=>el.setAttribute('aria-pressed','false'));review(3);
+ $('#desc').textContent='固定镜头 · 1280 × 720 · 30 帧/秒 · 无声循环';
+ }
+ playing=true;label();await Promise.all(videos.map(v=>v.play()));sync()
+ }catch(e){view(0);$('#desc').textContent='浏览器未能播放视频，可点击体验原作查看动态。'}finally{play.disabled=false}
+}
+videos[0].onended=()=>{if(playing){seek(0);videos.forEach(v=>v.play())}};
+play.onclick=toggle;slider.oninput=()=>{stop();seek(+slider.value)};$('#still').onclick=()=>view(mode);
+segments.forEach((el,i)=>el.onclick=()=>view(i));
+const hint={img:'点击放大或还原 · 拖动平移 · 方向键切换',live:'原始默认设置 · 在场景内按 H 打开控制面板',video:'动态片段 · 720p · 无声'};
+const liveCache=[];
+async function show(i,k){
+ const ticket=++sequence;index=(i+3)%3;kind=k;stop();if(!dlg.open)dlg.showModal();
+ $('#name').textContent=names[index]+'  ·  High';$('#instruction').textContent=hint[k];
+ stage.replaceChildren();stage.classList.remove('zoom');
+ if(k==='live'){
+ stage.innerHTML='<p>正在加载 3D 场景…</p>';
+ try{
+
+ const f=document.createElement('iframe');f.title=names[index];f.allowFullscreen=true;f.src='scene'+index+'.html';f.onload=()=>{if(ticket===sequence){stage.querySelector('p')?.remove();f.focus()}};
+ stage.append(f)
+ }catch(e){stage.innerHTML='<p>无法加载场景，请使用支持 WebGL 2 的新版 Edge 或 Chrome。</p>'}
+ }else if(k==='video'){
+ const v=document.createElement('video');v.muted=v.controls=v.loop=v.playsInline=true;v.src=videos[index].src;v.currentTime=videos[0].currentTime;stage.append(v);v.play()
+ }else{
+ const im=new Image();im.src=frames[index].querySelector('img').src;im.alt=names[index]+' 1080p 原图';im.draggable=false;stage.append(im);
+ let z=1,x=0,y=0,from;
+ function move(){
+ const w=stage.clientWidth,h=stage.clientHeight,a=Math.min(w,h*16/9),b=a*9/16;
+ const clamp=(v,m)=>Math.min(Math.max(m,0),Math.max(Math.min(-m,0),v));
+ x=clamp(x,(a*z-w)/2);y=clamp(y,(b*z-h)/2);
+ im.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';stage.classList.toggle('zoom',z>1)
+ }
+ im.onpointerdown=e=>{from=[e.clientX,e.clientY,x,y];im.setPointerCapture(e.pointerId)};
+ im.onpointermove=e=>{if(!from||z===1)return;x=from[2]+e.clientX-from[0];y=from[3]+e.clientY-from[1];move()};
+ im.onpointercancel=()=>from=null;
+ im.onpointerup=e=>{if(!from)return;
+ if(Math.hypot(e.clientX-from[0],e.clientY-from[1])<5){
+ const r=stage.getBoundingClientRect();z=z===1?2.4:1;x=(r.width/2+r.left-e.clientX)*(z-1);y=(r.height/2+r.top-e.clientY)*(z-1);move()}from=null};
+ }
+}
+frames.forEach((f,i)=>f.onclick=()=>show(i,movie?'video':'img'));
+all('.open').forEach((btn,i)=>btn.onclick=()=>show(i,'live'));
+$('#prev').onclick=()=>show(index-1,kind);$('#next').onclick=()=>show(index+1,kind);
+$('.close').onclick=()=>dlg.close();dlg.onclose=()=>{sequence++;stage.replaceChildren()};
+document.addEventListener('keydown',e=>{if(!dlg.open||kind==='video')return;if(e.key==='ArrowLeft')show(index-1,kind);if(e.key==='ArrowRight')show(index+1,kind)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+review(0)
+</script>
+<!-- The MIT License
+
+Copyright © 2023 LobeHub (model icons)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+</body></html>

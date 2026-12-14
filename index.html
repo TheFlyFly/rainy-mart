@@ -19,6 +19,18 @@ dialog{background:#090d12;color:#fff;border:0;margin:auto;padding:0;width:100vw;
 @media(max-width:950px){.grid{grid-template-columns:1fr}.wrap{width:min(92%,720px)}.model h2,.stats b{font-size:19px}.model span,.stats{font-size:13px}.review p{font-size:15px}.hero{padding:26px 0 18px}.brand small{display:none}nav{gap:16px;font-size:13px}.decision{align-items:start;flex-direction:column;gap:8px}.sectionhead h2{font-size:21px}.modalbar small{display:none}.tools{justify-content:space-between;width:100%}.how{gap:20px}.breakdown{grid-template-columns:1fr;gap:7px}.stats{grid-template-columns:1fr 1fr auto}section.lower{margin-top:32px}.timeline span{display:none}.review{padding:14px 0}.bar{height:57px}.grid{gap:20px}}
 @media(max-width:600px){.brand{gap:6px;font-size:15px}.brand svg{width:28px}nav{gap:14px;font-size:12px}nav a:first-child{display:none}h1{font-size:29px}.tools{gap:8px}.seg{flex:1}.seg button{flex:1;font-size:12px;padding:0 6px;height:30px}.play{font-size:12px;gap:4px;padding:0 11px;height:40px}.play svg{width:14px}.modalbar{height:90px;padding:8px 12px;flex-direction:column;gap:5px}.stage{height:calc(100% - 90px)}.modalbar b{font-size:14px}.model h2{font-size:16px}.stats b{font-size:16px}.stats{padding:15px 0}.review p{font-size:14px}.copy{padding:0 13px 15px}summary{padding:13px}.sectionhead{gap:3px}.timeline{gap:6px;font-size:12px}.timeline output{font-size:12px}.how p{font-size:14px}footer{font-size:12px}.grid{gap:18px}.hero p{font-size:12px}.decision b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style><style>
+nav .prompt-link{color:var(--a);white-space:nowrap}
+#prompt{padding:22px clamp(14px,2vw,32px);border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:24px}
+#prompt h2{font-size:21px}#prompt p{font-size:14px;color:var(--sub);margin:4px 0}
+#prompt .sectionhead{margin:0}#prompt .pbuttons{display:flex;gap:10px;flex-wrap:wrap}
+#prompt .pbuttons>*{font-size:14px;border-radius:7px;line-height:42px;background:#24313b;padding:0 16px;justify-content:center}
+#prompt #copy-all{color:#081c19;background:var(--a);font-weight:bold}
+#prompt details{background:transparent;border:0;border-radius:0;margin:14px 0 0;border-top:1px solid var(--line)}
+#prompt summary{padding:14px 0 0;font-size:15px}
+#prompt textarea{margin-top:16px;display:block;width:100%;height:min(58vh,550px);font:16px/1.85 "Microsoft YaHei",sans-serif;color:#d5e0ea;background:#0c1219;border:1px solid #33414e;border-radius:8px;padding:16px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+#msg{display:block;color:var(--a);font-size:14px}
+@media(max-width:600px){nav a[href="#method"]{display:none}#prompt .pbuttons{width:100%}#prompt .pbuttons>*{padding:0 9px;flex:auto;text-align:center}#prompt p{font-size:13px}}
 </style></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -30,7 +42,7 @@ dialog{background:#090d12;color:#fff;border:0;margin:auto;padding:0;width:100vw;
 </defs></svg>
 <header><div class="bar wrap"><a class="brand" href="#top">
 <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 16v14h26V16M4 12l3-7h22l3 7z" stroke-width="2.3"/><path d="M4 12v1a3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0v-1M10 30V20h7v10"/><path stroke="#ffbc6a" stroke-width="2.5" d="M22 21h5m-5 4h5"/></svg>
-雨宿り MART <small>Three.js 实渲横评</small></a><nav><a href="#compare">画面对比</a><a href="#cost">耗时与费用</a><a href="#method">测试方法</a></nav></div></header>
+雨宿り MART <small>Three.js 实渲横评</small></a><nav><a href="#compare">画面对比</a><a href="#cost">耗时与费用</a><a href="#method">测试方法</a><a class="prompt-link" href="#prompt">测试提示词</a></nav></div></header>
 <main class="wrap">
 <section id="compare">
 <div class="hero"><div><h1>凌晨两点的便利店</h1><p id="desc">评委 6.3Astra · 1920 × 1080 · 固定镜头 · 高画质</p></div>
@@ -61,6 +73,338 @@ dialog{background:#090d12;color:#fff;border:0;margin:auto;padding:0;width:100vw;
     </div></article></div>
 <div class="decision"><b><svg viewBox="0 0 24 24"><path d="m3 6 5 5 4-8 4 8 5-5-2 11H5ZM6 21h12"/></svg>综合首选</b><p><strong>GPT-6.2 Sol</strong> 把店内暖光、远处住宅和雨后的路面放在了同一幅画里。斑马线从前景通向店面，视线自然落在招牌上。若更在意橱窗近景和费用，我会选 <strong>DeepSeek</strong>。只有十分钟做初稿时，<strong>Gemini</strong> 最合适。</p></div>
 </section>
+<section id="prompt">
+<div class="sectionhead"><div><h2>同题测试提示词</h2><p>完整原文 · 12 个章节 · 复制后粘贴到你想测试的 AI 中。</p></div>
+<div class="pbuttons"><button id="copy-all">复制完整提示词</button><a id="txt" href="prompt.txt" download="雨夜便利店_完整提示词.txt">下载 TXT</a></div></div>
+<output id="msg" role="status"></output>
+<details id="read-prompt"><summary>查看提示词全文</summary><textarea aria-label="完整提示词原文" readonly spellcheck="false">你是一名资深 Three.js 图形开发工程师、3D 环境美术师、电影灯光设计师和动画导演。
+
+
+
+请制作一个高品质、实时渲染、具有电影感的 3D 雨夜便利店场景。
+
+## 一、整体艺术方向
+
+场景主题为《凌晨两点的便利店》。
+
+
+
+日本郊区安静的街道，深夜，持续下着大雨。一家24小时营业的便利店散发温暖明亮的灯光，街道空无一人，湿润的柏油路倒映着霓虹灯，远处的住宅楼只有零星几扇窗户亮着。
+
+
+
+整体氛围应具有孤独感、治愈感、安全感、生活气息和轻微的怀旧情绪。
+
+
+
+视觉风格参考日系写实动画电影、微缩景观摄影、电影级环境光照和高品质独立游戏。
+
+
+
+追求精致、自然、有层次的画面。
+
+## 二、技术要求
+
+- 使用 Three.js 和 WebGL 进行真实3D实时渲染。
+- 输出完整可运行的单个 HTML 文件。
+- CSS、JavaScript、GLSL Shader 全部整合。
+- 使用固定版本的 Three.js CDN 和 importmap。
+- 所有建筑、物品、道路、植物使用程序化建模。
+- 使用 CanvasTexture 程序化生成招牌、商品包装、路面纹理及污渍。
+- 关键视觉效果使用自定义着色器实现。
+- 禁止使用静态背景图片模拟整个场景。
+- 禁止使用二维 CSS 动画冒充3D动画。
+- 保证所有物体具有正确的比例、透视、遮挡关系以及空间深度。
+
+## 三、便利店精细建模
+
+创建一家原创品牌的日式便利店，名称为「雨宿り MART」。
+
+
+
+建筑包含：
+
+1. 白色外墙，带有轻微的污渍和使用痕迹。
+2. 青绿色、橙色与白色组合的发光招牌。
+3. 具有真实厚度的屋顶和伸出的遮雨棚。
+4. 大面积透明玻璃落地窗。
+5. 铝合金窗框与自动滑动玻璃门。
+6. 门口地垫、雨伞架、垃圾分类桶。
+7. 两台具有发光商品展示区的自动售货机。
+8. 门口停放一辆带车篮的自行车。
+9. 墙边布置室外空调机、排水管、电表箱。
+10. 屋檐下布置长条形灯具和监控摄像头。
+
+便利店内部必须真正建模，透过玻璃可以清晰看见：
+
+- 多排分别摆放不同商品的货架。
+- 饮料瓶、易拉罐、零食包装、泡面桶。
+- 独立的收银台、收银机和显示屏。
+- 发光的冷藏饮料柜。
+- 微波炉、咖啡机和热食展示柜。
+- 天花板灯板。
+- 墙面宣传海报。
+- 带有细微反光的地砖。
+
+使用实例化渲染批量生成商品，商品颜色和尺寸需要存在合理变化。
+
+
+
+避免空荡荡的室内空间。
+
+## 四、街道与周边环境
+
+便利店前方是一条双向柏油马路。
+
+
+
+环境包含：
+
+- 湿润的柏油路面。
+- 白色道路标线和斑马线。
+- 水泥人行道及路缘石。
+- 排水沟、井盖、砖块接缝。
+- 日式电线杆与自然下垂的电缆。
+- 暖黄色路灯。
+- 交通标志、护栏和凸面反光镜。
+- 路边灌木、小树、杂草和落叶。
+- 远处错落分布的住宅、公寓与商店。
+- 停放在路边的日系小型汽车。
+- 远处偶尔经过的车辆。
+- 建筑之间狭窄而昏暗的小巷。
+
+所有物体需要合理布局，形成前景、中景、远景三个空间层次。
+
+## 五、重点实现雨天效果
+
+雨水是整个场景的核心视觉效果，必须认真实现。
+
+### 真实降雨
+
+- 使用 GPU 粒子系统或自定义 Shader。
+- 生成数千至数万个雨滴。
+- 雨滴具有不同的长度、速度、透明度和粗细。
+- 根据风向产生轻微倾斜。
+- 近处雨滴更明显，远处雨滴更加细密。
+- 雨滴经过路灯和便利店灯光时会被照亮。
+- 雨滴不能穿过便利店屋顶进入室内。
+- 雨滴运动必须与帧率无关。
+
+### 地面积水
+
+- 路面存在不规则分布的水洼。
+- 使用噪声函数生成积水区域。
+- 水洼真实倒映便利店招牌、窗户和路灯。
+- 实现实时平面反射或反射渲染目标。
+- 湿润路面与积水区域具有不同粗糙度。
+- 反射受到水面波动影响，产生自然扭曲。
+- 避免整个地面像一面完整的镜子。
+
+### 雨滴涟漪
+
+- 雨滴落在积水中产生随机扩散的圆形涟漪。
+- 涟漪逐渐扩大并衰减消失。
+- 多个涟漪可以自然叠加。
+- 使用 Shader 修改水面法线和反射。
+- 部分雨滴撞击地面产生微小水花。
+
+### 屋檐流水
+
+- 雨水沿遮雨棚边缘滴落。
+- 排水管出口有连续流水。
+- 屋檐边缘形成不均匀的水线。
+- 玻璃表面存在缓慢滑动的雨滴与水痕。
+
+## 六、电影级光照
+
+采用冷暖色对比。
+
+
+
+室外整体为深蓝、灰蓝和低饱和青色，室内为温暖明亮的暖白色。
+
+
+
+具体要求：
+
+- 使用 PBR 材质。
+- 使用 ACES Filmic Tone Mapping。
+- 正确配置 sRGB 色彩空间。
+- 实现柔和阴影。
+- 使用适度的 Bloom 辉光。
+- 发光招牌必须对周围物体产生照明影响。
+- 便利店室内光线自然溢出至门口。
+- 路灯下产生可见的雨雾光束。
+- 车灯在湿润路面形成长条形倒影。
+- 远处使用指数雾营造空气透视。
+- 暗部保留细节，避免死黑。
+- 高光避免过曝。
+- 控制霓虹灯饱和度，维持真实夜景质感。
+
+## 七、动态细节
+
+场景持续运行时，需要包含以下动画：
+
+1. 持续变化的雨势。
+2. 随机阵风改变雨滴方向。
+3. 树叶和灌木轻微摇摆。
+4. 电线在风中产生轻微晃动。
+5. 空调外机风扇持续旋转。
+6. 自动售货机按钮灯缓慢变化。
+7. 远处住宅窗户偶尔亮起或熄灭。
+8. 便利店自动门在顾客接近时开启。
+9. 一名撑着透明雨伞的顾客缓慢走向便利店。
+10. 顾客具有自然的关节行走动画与脚步节奏。
+11. 偶尔有车辆经过，车轮随车速旋转，车灯照亮雨幕。
+12. 车辆经过积水时产生侧向水花。
+13. 远处偶尔出现微弱闪电，随后天空逐渐恢复。
+14. 地面积水不断产生涟漪。
+15. 屋檐水滴持续落下。
+
+动画需具有随机性，避免所有物体同时重复运动。
+
+## 八、摄像机与构图
+
+默认采用电影摄影机视角。
+
+- 摄像机位于便利店斜对面的街道上。
+- 摄像机高度约为1.5米。
+- 以约35度斜角观察便利店。
+- 便利店占画面主要区域。
+- 画面下方保留足够的湿润道路，用于展示灯光倒影。
+- 前景可以使用虚化的树叶或护栏增强纵深。
+- 使用合理的透视和景深。
+- 摄像机以极慢速度推进，并带有轻微的自然漂移。
+
+提供三种摄像机模式：
+
+1. 固定电影视角。
+2. 自动运镜模式。
+3. 鼠标自由旋转、平移和缩放模式。
+
+自动运镜应平滑连续，避免突然转向、穿墙和快速移动。
+
+## 九、沉浸式音效
+
+使用 Web Audio API 程序化生成环境声音：
+
+- 持续降雨声。
+- 屋檐滴水声。
+- 轻微风声。
+- 远处车辆驶过的声音。
+- 低沉且偶发的雷声。
+- 便利店自动门开启提示音。
+
+声音默认静音，用户点击后开启。
+
+## 十、交互功能
+
+默认隐藏操作面板，按 H 键显示或隐藏。
+
+
+
+提供以下调节项：
+
+- 降雨强度。
+- 风力大小。
+- 雾气浓度。
+- 灯光亮度。
+- 水面反射质量。
+- Bloom 强度。
+- 摄像机模式。
+- 音量。
+- 暂停动画。
+- 全屏显示。
+- 画质档位。
+- FPS 实时监控。
+
+操作界面应简洁、美观、半透明，不能破坏画面沉浸感。
+
+## 十一、性能优化
+
+目标运行环境：
+
+- AMD Ryzen 9 7940HX
+- NVIDIA RTX 4070 Laptop 8GB
+- 32GB 系统内存
+- Windows 11
+- Edge 或 Chrome 浏览器
+- 2560×1600 分辨率
+
+性能目标为流畅的实时渲染，尽量达到60 FPS。
+
+
+
+必须使用：
+
+- InstancedMesh 批量渲染。
+- BufferGeometry。
+- GPU Shader 动画。
+- 几何体与材质复用。
+- 远景 LOD。
+- 可调节的反射渲染分辨率。
+- 合理的阴影贴图尺寸。
+- 自适应像素比。
+- 对象池管理雨滴与水花。
+- 避免在每帧创建大量临时对象。
+- 避免无意义的高开销后处理。
+
+当性能不足时优先降低反射分辨率、远景复杂度与粒子数量，保留主要场景的视觉质量。
+
+## 十二、交付标准
+
+请充分规划场景结构和渲染流程，然后直接输出完整代码。
+
+
+
+严格遵守以下要求：
+
+1. 输出一个完整的 HTML 文件。
+2. 所有功能必须真实实现。
+3. 禁止伪代码。
+4. 禁止省略代码。
+5. 禁止使用 TODO 占位。
+6. 禁止使用“其余代码自行补充”等描述。
+7. 禁止引用不存在的本地资源。
+8. 检查 Three.js 版本兼容性。
+9. 检查 Shader 变量、坐标系和渲染顺序。
+10. 确保摄像机初始位置能够直接看到完整场景。
+11. 确保页面打开后不会出现黑屏、白屏或模型消失。
+12. 处理窗口大小改变事件。
+13. 保证动画能够持续运行。
+14. 如果有文件写入工具，直接创建 index.html 并完成运行验证。
+15. 如果没有文件写入工具，使用一个完整的 HTML 代码块输出全部代码。
+
+优先保证便利店精细建模、冷暖灯光、真实降雨、湿地反射、水面涟漪和电影构图。若输出预算有限，减少次要功能的复杂度，确保核心画面完整并且代码能够运行。
+
+
+
+最终效果应该像一幅可以自由观察、持续下雨、具有真实空间感的动态桌面壁纸。
+
+
+
+现在开始制作。
+</textarea></details></section>
+<script>
+(()=>{
+ const area=document.querySelector('#prompt textarea'),btn=document.getElementById('copy-all'),msg=document.getElementById('msg');
+ let timer;
+ btn.onclick=async()=>{
+ clearTimeout(timer);
+ let ok=false;
+ try{await navigator.clipboard.writeText(area.value);ok=true}
+ catch(e){
+ const panel=document.getElementById('read-prompt'),wasOpen=panel.open;
+ panel.open=true;area.focus();area.select();area.setSelectionRange(0,area.value.length);
+ try{ok=document.execCommand('copy')}catch(e){}
+ if(ok){panel.open=wasOpen;btn.focus({preventScroll:true})}
+ }
+ btn.textContent=ok?'已复制全文 ✓':'重新复制';
+ msg.textContent=ok?'':'浏览器限制了自动复制，已选中全文。请长按复制或下载 TXT。';
+ timer=setTimeout(()=>btn.textContent='复制完整提示词',3000)
+ };
+})();
+</script>
 <section class="lower" id="cost">
 <div class="sectionhead"><h2>耗时与费用</h2><span>人民币估算 · 2026 年 12 月 14 日</span></div>
 <div class="sheet" tabindex="0" aria-label="制作数据与本机实测，窄屏可横向滚动">
